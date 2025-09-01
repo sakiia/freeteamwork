@@ -1,0 +1,21 @@
+name: FreeRDP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Setup RDP
+        run: |
+          echo "Installing RDP..."
+          net user runneradmin 123456 /add
+          net localgroup administrators runneradmin /add
+          net user runneradmin /active:yes
+          echo "username: runneradmin"
+          echo "password: 123456"
+          ipconfig
+          
+      - name: Show Public IP
+        run: curl ifconfig.me
